@@ -1,5 +1,6 @@
 import gradio as gr
 import requests
+import os
 
 backend_url = "https://resume-gen-llmi-4.onrender.com/resume"
 
@@ -21,4 +22,8 @@ demo = gr.Interface(
     title="AI Resume Generator"
 )
 
-demo.launch()
+if _name_ == "_main_":
+    demo.launch(
+        server_name="0.0.0.0",
+        server_port=int(os.environ.get("PORT", 7860))
+    )
